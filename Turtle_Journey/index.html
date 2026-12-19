@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turtle Journey</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <!-- Opening Cinematic Overlay -->
+    <div id="intro-overlay" class="overlay active">
+      <div class="intro-top-bar">
+        <button id="btn-skip-intro" class="btn btn-ghost" aria-label="Skip Intro">Skip Intro &raquo;</button>
+      </div>
+      <div class="intro-dialogue-box">
+        <div class="speaker-tag">Coastal Guardian</div>
+        <p id="intro-dialogue-text"></p>
+        <div class="intro-actions">
+          <button id="btn-intro-continue" class="btn btn-primary hidden">Begin Journey</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Menu Overlay -->
+    <div id="menu-overlay" class="overlay">
+      <div class="panel menu-panel">
+        <div class="logo-badge">
+          <span class="logo-sub">A Coastal Arcade Adventure</span>
+          <h1 class="game-title">TURTLE JOURNEY</h1>
+        </div>
+        <div class="menu-buttons">
+          <button id="btn-play" class="btn btn-primary btn-lg">Play</button>
+          <button id="btn-levels" class="btn btn-secondary">Level Selection</button>
+          <button id="btn-instructions" class="btn btn-secondary">Instructions</button>
+          <button id="btn-settings" class="btn btn-secondary">Settings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Level Selection Overlay -->
+    <div id="levels-overlay" class="overlay">
+      <div class="panel wide-panel">
+        <h2>Select Your Shore</h2>
+        <div class="levels-grid">
+          <div class="level-card" id="card-level-1">
+            <div class="level-header">
+              <span class="level-num">Level 1</span>
+              <span class="level-badge unlocked">Unlocked</span>
+            </div>
+            <h3>First Steps</h3>
+            <p>A calm sunrise beach. Learn to guide baby turtles from their sandy nests safely into the ocean. No time pressure.</p>
+            <button id="btn-start-lvl1" class="btn btn-primary">Play Level 1</button>
+          </div>
+
+          <div class="level-card locked" id="card-level-2">
+            <div class="level-header">
+              <span class="level-num">Level 2</span>
+              <span class="level-badge locked" id="lvl2-badge">Locked</span>
+            </div>
+            <h3>Dangerous Shores</h3>
+            <p>Faster tides, patrolling crabs, swooping gulls, and drifting hazards. Complete Level 1 to unlock this shore.</p>
+            <button id="btn-start-lvl2" class="btn btn-primary" disabled>Locked</button>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-levels-back" class="btn btn-ghost">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instructions Overlay -->
+    <div id="instructions-overlay" class="overlay">
+      <div class="panel wide-panel">
+        <h2>How to Play</h2>
+        <div class="instructions-grid">
+          <div class="inst-item">
+            <h4>Controls</h4>
+            <ul>
+              <li><strong>WASD / Arrow Keys:</strong> Guide the active baby turtle across the sand.</li>
+              <li><strong>Escape:</strong> Pause or resume the game.</li>
+              <li><strong>R:</strong> Quick restart the current level.</li>
+            </ul>
+          </div>
+          <div class="inst-item">
+            <h4>Objectives</h4>
+            <ul>
+              <li>Guide each baby turtle from the <strong>Sandy Nest</strong> at the bottom to the <strong>Ocean</strong> at the top.</li>
+              <li>Use <strong>Seaweed Patches</strong> as brief safe resting spots.</li>
+              <li>Avoid <strong>Crabs</strong>, <strong>Driftwood</strong>, <strong>Trash</strong>, and <strong>Swooping Gulls</strong>.</li>
+              <li>Rescue the target number of turtles before losing all lives (or running out of time in Level 2).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-instructions-back" class="btn btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Settings Overlay -->
+    <div id="settings-overlay" class="overlay">
+      <div class="panel">
+        <h2>Settings</h2>
+        <div class="settings-list">
+          <div class="setting-row">
+            <label for="slider-music">Music Volume</label>
+            <input type="range" id="slider-music" min="0" max="100" value="60" />
+            <span id="val-music">60%</span>
+          </div>
+          <div class="setting-row">
+            <label for="slider-sfx">SFX Volume</label>
+            <input type="range" id="slider-sfx" min="0" max="100" value="75" />
+            <span id="val-sfx">75%</span>
+          </div>
+          <div class="setting-row">
+            <label for="chk-mute">Mute All Audio</label>
+            <input type="checkbox" id="chk-mute" />
+          </div>
+          <div class="setting-row">
+            <label>Display</label>
+            <button id="btn-fullscreen" class="btn btn-secondary btn-sm">Toggle Fullscreen</button>
+          </div>
+          <div class="setting-row">
+            <label>Progress</label>
+            <button id="btn-reset-progress" class="btn btn-danger btn-sm">Reset Unlock Progress</button>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-settings-back" class="btn btn-primary">Save &amp; Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gameplay HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill"><span class="hud-label">Level:</span> <span id="hud-level">1 - First Steps</span></div>
+        <div class="hud-pill"><span class="hud-label">Rescued:</span> <span id="hud-rescued">0 / 5</span></div>
+        <div class="hud-pill"><span class="hud-label">Lives:</span> <span id="hud-lives">3</span></div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-pill"><span class="hud-label">Score:</span> <span id="hud-score">0</span></div>
+        <div class="hud-pill" id="hud-timer-pill"><span class="hud-label">Time:</span> <span id="hud-timer">--</span></div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-hud-mute" class="btn btn-icon" title="Toggle Mute">🔊</button>
+        <button id="btn-hud-pause" class="btn btn-icon" title="Pause (Esc)">⏸</button>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay">
+      <div class="panel">
+        <h2>Game Paused</h2>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <button id="btn-restart" class="btn btn-secondary">Restart Level</button>
+          <button id="btn-pause-settings" class="btn btn-secondary">Settings</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Win / Lose Result Overlay -->
+    <div id="result-overlay" class="overlay">
+      <div class="panel">
+        <h2 id="result-title">Shore Cleared!</h2>
+        <p id="result-subtitle">You guided the baby turtles safely to the ocean.</p>
+        <div class="result-stats">
+          <div class="stat-box"><span>Rescued</span><strong id="res-rescued">0</strong></div>
+          <div class="stat-box"><span>Score</span><strong id="res-score">0</strong></div>
+          <div class="stat-box"><span>Time</span><strong id="res-time">0s</strong></div>
+        </div>
+        <div class="menu-buttons">
+          <button id="btn-next-level" class="btn btn-primary hidden">Next Level: Dangerous Shores</button>
+          <button id="btn-retry" class="btn btn-primary">Play Again</button>
+          <button id="btn-result-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
