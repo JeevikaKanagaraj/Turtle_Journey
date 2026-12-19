@@ -892,3 +892,67 @@
   function refreshLevelCards() {
     const card2 = document.getElementById("card-level-2");
     const badge2 = document.getElementById("lvl2-badge");
+    const btn2 = document.getElementById("btn-start-lvl2");
+    if (lvl2Unlocked) {
+      card2.classList.remove("locked");
+      badge2.classList.remove("locked");
+      badge2.classList.add("unlocked");
+      badge2.textContent = "Unlocked";
+      btn2.disabled = false;
+      btn2.textContent = "Play Level 2";
+    } else {
+      card2.classList.add("locked");
+      badge2.classList.add("locked");
+      badge2.classList.remove("unlocked");
+      badge2.textContent = "Locked";
+      btn2.disabled = true;
+      btn2.textContent = "Locked";
+    }
+  }
+
+  document.getElementById("btn-play").addEventListener("click", () => startLevel(1));
+  document.getElementById("btn-levels").addEventListener("click", () => {
+    refreshLevelCards();
+    showOverlay("levels");
+  });
+  document.getElementById("btn-levels-back").addEventListener("click", () => showOverlay("menu"));
+  document.getElementById("btn-start-lvl1").addEventListener("click", () => startLevel(1));
+  document.getElementById("btn-start-lvl2").addEventListener("click", () => {
+    if (lvl2Unlocked) startLevel(2);
+  });
+
+  document.getElementById("btn-instructions").addEventListener("click", () => showOverlay("instructions"));
+  document.getElementById("btn-instructions-back").addEventListener("click", () => showOverlay("menu"));
+
+  document.getElementById("btn-settings").addEventListener("click", () => {
+    state.previousOverlay = "menu";
+    showOverlay("settings");
+  });
+  document.getElementById("btn-pause-settings").addEventListener("click", () => {
+    state.previousOverlay = "pause";
+    showOverlay("settings");
+  });
+  document.getElementById("btn-settings-back").addEventListener("click", () => {
+    saveSettings(settings);
+    showOverlay(state.previousOverlay);
+  });
+
+  // Settings controls
+  const sliderMusic = document.getElementById("slider-music");
+  const sliderSfx = document.getElementById("slider-sfx");
+  const valMusic = document.getElementById("val-music");
+  const valSfx = document.getElementById("val-sfx");
+  const chkMute = document.getElementById("chk-mute");
+
+  function syncSettingsUI() {
+    sliderMusic.value = Math.round(settings.musicVol * 100);
+    valMusic.textContent = `${sliderMusic.value}%`;
+    sliderSfx.value = Math.round(settings.sfxVol * 100);
+    valSfx.textContent = `${sliderSfx.value}%`;
+    chkMute.checked = settings.muted;
+    btnHudMute.textContent = settings.muted ? "🔇" : "🔊";
+  }
+
+  sliderMusic.addEventListener("input", () => {
+    settings.musicVol = sliderMusic.value / 100;
+    valMusic.textContent = `${sliderMusic.value}%`;
