@@ -164,3 +164,59 @@ body {
   letter-spacing: 0.04em;
 }
 
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-lg {
+  padding: 14px 24px;
+  font-size: 1.12rem;
+}
+
+.btn-sm {
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+
+.btn-primary {
+  background: var(--turquoise);
+  color: var(--navy);
+  box-shadow: 0 4px 14px rgba(46, 196, 182, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #3dd8c9;
+}
+
+.btn-secondary {
+  background: var(--navy-mid);
+  color: var(--sand-light);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #1b437d;
+}
+
