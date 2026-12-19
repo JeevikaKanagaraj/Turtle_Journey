@@ -189,3 +189,67 @@
     playRescue() {
       if (!this.ctx || settings.muted) return;
       const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, i) => {
+        const now = this.ctx.currentTime + i * 0.07;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = f;
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        osc.connect(gain);
+        gain.connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.3);
+      });
+    }
+
+    playHit() {
+      if (!this.ctx || settings.muted) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(190, now);
+      osc.frequency.exponentialRampToValueAtTime(65, now + 0.22);
+      gain.gain.setValueAtTime(0.25, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    }
+  }
+
+  const audio = new AudioEngine();
+  const unlockAudio = () => audio.init();
+  window.addEventListener("pointerdown", unlockAudio, { once: true });
+  window.addEventListener("keydown", unlockAudio, { once: true });
+
+  // --- UI Elements ---
+  const overlays = {
+    intro: document.getElementById("intro-overlay"),
+    menu: document.getElementById("menu-overlay"),
+    levels: document.getElementById("levels-overlay"),
+    instructions: document.getElementById("instructions-overlay"),
+    settings: document.getElementById("settings-overlay"),
+    pause: document.getElementById("pause-overlay"),
+    result: document.getElementById("result-overlay"),
+  };
+
+  const hud = document.getElementById("hud");
+  const hudLevel = document.getElementById("hud-level");
+  const hudRescued = document.getElementById("hud-rescued");
+  const hudLives = document.getElementById("hud-lives");
+  const hudScore = document.getElementById("hud-score");
+  const hudTimer = document.getElementById("hud-timer");
+  const hudTimerPill = document.getElementById("hud-timer-pill");
+  const btnHudMute = document.getElementById("btn-hud-mute");
+
+  function showOverlay(name) {
+    Object.values(overlays).forEach((el) => el.classList.remove("active"));
+    if (name && overlays[name]) {
+      overlays[name].classList.add("active");
+    }
+  }
