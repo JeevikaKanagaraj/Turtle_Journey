@@ -828,3 +828,67 @@
       ctx.lineWidth = 5;
       ctx.lineCap = "round";
       ctx.beginPath();
+      ctx.moveTo(-24, wingY);
+      ctx.quadraticCurveTo(-10, -8, 0, 0);
+      ctx.quadraticCurveTo(10, -8, 24, wingY);
+      ctx.stroke();
+
+      ctx.fillStyle = "#e76f51";
+      ctx.beginPath();
+      ctx.arc(g.vx > 0 ? 8 : -8, 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  function render() {
+    ctx.clearRect(0, 0, W, H);
+    drawBackground();
+
+    if (state.mode === "intro" || state.mode === "menu") {
+      // Animated baby turtles emerging in intro/menu
+      state.introTurtles.forEach((t) => {
+        const bob = Math.sin(state.time * 2 + t.offset) * 8;
+        drawTurtle(t.x, t.y + bob, -Math.PI / 2, state.time * 4 + t.offset, 1.1);
+      });
+    } else {
+      drawObstacles();
+
+      // Player
+      const p = state.player;
+      const alpha = p.invuln > 0 && Math.floor(state.time * 12) % 2 === 0 ? 0.5 : 1;
+      drawTurtle(p.x, p.y, p.angle, p.walkCycle, 1, alpha);
+
+      // Level 1 subtle training hint
+      if (state.currentLevel === 1 && state.mode === "playing") {
+        ctx.fillStyle = "rgba(11, 37, 69, 0.72)";
+        ctx.font = "600 15px Segoe UI, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("Guide the baby turtle to the ocean! Use WASD or Arrow Keys.", W / 2, H - 14);
+      }
+    }
+
+    // Particles
+    state.particles.forEach((pt) => {
+      ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  let lastTime = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000);
+    lastTime = now;
+    update(dt);
+    render();
+    requestAnimationFrame(loop);
+  }
+
+  // --- UI Event Wiring ---
+  function refreshLevelCards() {
+    const card2 = document.getElementById("card-level-2");
+    const badge2 = document.getElementById("lvl2-badge");
