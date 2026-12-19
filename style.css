@@ -1,0 +1,55 @@
+:root {
+  --navy: #0b2545;
+  --navy-mid: #13315c;
+  --ocean: #0e6b8a;
+  --turquoise: #2ec4b6;
+  --sand-light: #f4e3c1;
+  --sand-warm: #e8cfa0;
+  --gold: #e9c46a;
+  --sunset: #e76f51;
+  --seaweed: #2a9d8f;
+  --text-light: #f8f9fa;
+  --panel-bg: rgba(11, 37, 69, 0.88);
+  --border-glow: rgba(46, 196, 182, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+body {
+  background: #061529;
+  color: var(--text-light);
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#game-wrapper {
+  position: relative;
+  width: 100vw;
+  max-width: 1280px;
+  aspect-ratio: 16 / 9;
+  max-height: 100vh;
+  background: var(--navy);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
