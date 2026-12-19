@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turtle Journey</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-wrapper">
+    <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+    <!-- Opening Cinematic Overlay -->
+    <div id="intro-overlay" class="overlay active">
+      <div class="intro-top-bar">
+        <button id="btn-skip-intro" class="btn btn-ghost" aria-label="Skip Intro">Skip Intro &raquo;</button>
+      </div>
+      <div class="intro-dialogue-box">
+        <div class="speaker-tag">Coastal Guardian</div>
+        <p id="intro-dialogue-text"></p>
+        <div class="intro-actions">
+          <button id="btn-intro-continue" class="btn btn-primary hidden">Begin Journey</button>
+        </div>
