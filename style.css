@@ -220,3 +220,58 @@ body {
   background: #1b437d;
 }
 
+.btn-ghost {
+  background: rgba(11, 37, 69, 0.65);
+  color: var(--sand-light);
+  border: 1px solid rgba(244, 227, 193, 0.25);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(19, 49, 92, 0.85);
+}
+
+.btn-danger {
+  background: #c1493b;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background: #d95747;
+}
+
+.btn-icon {
+  background: rgba(11, 37, 69, 0.8);
+  color: var(--sand-light);
+  border: 1px solid rgba(46, 196, 182, 0.35);
+  padding: 6px 12px;
+  font-size: 1rem;
+}
+
+/* Levels Grid */
+.levels-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.level-card {
+  background: rgba(19, 49, 92, 0.7);
+  border: 1px solid rgba(46, 196, 182, 0.3);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.level-card.locked {
+  opacity: 0.75;
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
