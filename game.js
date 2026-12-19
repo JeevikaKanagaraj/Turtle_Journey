@@ -509,3 +509,66 @@
       if (c.x - c.w > W) c.x = -c.w;
     });
 
+    // Particles
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const p = state.particles[i];
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0) state.particles.splice(i, 1);
+    }
+
+    if (state.mode !== "playing") return;
+
+    state.elapsed += dt;
+    if (state.timeLeft !== null) {
+      state.timeLeft -= dt;
+      if (state.timeLeft <= 0) {
+        state.timeLeft = 0;
+        updateHUD();
+        endLevel(false);
+        return;
+      }
+    }
+
+    // Player movement
+    const p = state.player;
+    if (p.invuln > 0) p.invuln -= dt;
+
+    let dx = 0;
+    let dy = 0;
+    if (keys["ArrowLeft"] || keys["KeyA"]) dx -= 1;
+    if (keys["ArrowRight"] || keys["KeyD"]) dx += 1;
+    if (keys["ArrowUp"] || keys["KeyW"]) dy -= 1;
+    if (keys["ArrowDown"] || keys["KeyS"]) dy += 1;
+
+    if (dx !== 0 || dy !== 0) {
+      const len = Math.hypot(dx, dy);
+      dx /= len;
+      dy /= len;
+      p.x += dx * p.speed * dt;
+      p.y += dy * p.speed * dt;
+      p.angle = Math.atan2(dy, dx);
+      p.walkCycle += dt * 12;
+
+      state.stepSoundCooldown -= dt;
+      if (state.stepSoundCooldown <= 0) {
+        audio.playStep();
+        spawnParticles(p.x, p.y + 8, "rgba(210, 175, 120, 0.7)", 2, 25);
+        state.stepSoundCooldown = 0.18;
+      }
+    }
+
+    p.x = Math.max(p.radius + 10, Math.min(W - p.radius - 10, p.x));
+    p.y = Math.max(60, Math.min(H - p.radius - 10, p.y));
+
+    // Check Ocean Rescue
+    if (p.y <= 115) {
+      state.rescued++;
+      state.score += 100 + (state.currentLevel === 2 ? 50 : 0);
+      audio.playRescue();
+      spawnParticles(p.x, p.y, "#2ec4b6", 18, 120);
+      updateHUD();
+      if (state.rescued >= state.targetRescued) {
+        if (state.timeLeft !== null) state.score += Math.ceil(state.timeLeft) * 5;
+        endLevel(true);
