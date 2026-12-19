@@ -956,3 +956,67 @@
   sliderMusic.addEventListener("input", () => {
     settings.musicVol = sliderMusic.value / 100;
     valMusic.textContent = `${sliderMusic.value}%`;
+    audio.applyVolumes();
+    saveSettings(settings);
+  });
+
+  sliderSfx.addEventListener("input", () => {
+    settings.sfxVol = sliderSfx.value / 100;
+    valSfx.textContent = `${sliderSfx.value}%`;
+    audio.applyVolumes();
+    saveSettings(settings);
+  });
+
+  function toggleMute() {
+    settings.muted = !settings.muted;
+    syncSettingsUI();
+    audio.applyVolumes();
+    saveSettings(settings);
+  }
+
+  chkMute.addEventListener("change", () => {
+    settings.muted = chkMute.checked;
+    syncSettingsUI();
+    audio.applyVolumes();
+    saveSettings(settings);
+  });
+  btnHudMute.addEventListener("click", toggleMute);
+
+  document.getElementById("btn-fullscreen").addEventListener("click", () => {
+    const wrapper = document.getElementById("game-wrapper");
+    if (!document.fullscreenElement) {
+      wrapper.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  });
+
+  document.getElementById("btn-reset-progress").addEventListener("click", () => {
+    lvl2Unlocked = false;
+    saveProgress(false);
+    refreshLevelCards();
+  });
+
+  // Pause & Result controls
+  document.getElementById("btn-hud-pause").addEventListener("click", pauseGame);
+  document.getElementById("btn-resume").addEventListener("click", resumeGame);
+  document.getElementById("btn-restart").addEventListener("click", () => startLevel(state.currentLevel));
+  document.getElementById("btn-pause-menu").addEventListener("click", () => {
+    state.mode = "menu";
+    hud.classList.add("hidden");
+    showOverlay("menu");
+  });
+
+  document.getElementById("btn-next-level").addEventListener("click", () => startLevel(2));
+  document.getElementById("btn-retry").addEventListener("click", () => startLevel(state.currentLevel));
+  document.getElementById("btn-result-menu").addEventListener("click", () => {
+    state.mode = "menu";
+    showOverlay("menu");
+  });
+
+  // Boot
+  syncSettingsUI();
+  refreshLevelCards();
+  startIntro();
+  requestAnimationFrame(loop);
+})();
