@@ -381,3 +381,67 @@
         { type: "driftwood", x: 760, y: 530, w: 130, h: 30, vx: 0 },
         { type: "shell", x: 640, y: 385, w: 34, h: 34, vx: 90, minX: 200, maxX: 1080 },
       ];
+      state.gulls = [];
+    } else {
+      state.targetRescued = 7;
+      state.timeLeft = 90;
+      hudLevel.textContent = "2 - Dangerous Shores";
+      hudTimerPill.classList.remove("hidden");
+
+      state.seaweed = [
+        { x: 260, y: 450, r: 38 },
+        { x: 640, y: 350, r: 38 },
+        { x: 1020, y: 240, r: 38 },
+      ];
+
+      state.obstacles = [
+        { type: "crab", x: 200, y: 520, w: 46, h: 32, vx: 185, minX: 100, maxX: 620 },
+        { type: "crab", x: 900, y: 420, w: 46, h: 32, vx: -200, minX: 480, maxX: 1160 },
+        { type: "crab", x: 500, y: 260, w: 46, h: 32, vx: 215, minX: 120, maxX: 1140 },
+        { type: "driftwood", x: 300, y: 340, w: 140, h: 32, vx: 130, minX: 80, maxX: 1060 },
+        { type: "trash", x: 850, y: 175, w: 42, h: 36, vx: -165, minX: 120, maxX: 1140 },
+      ];
+
+      state.gulls = [
+        { x: -80, y: 210, vx: 250, radius: 24, wing: 0 },
+        { x: 1360, y: 470, vx: -230, radius: 24, wing: 1.5 },
+      ];
+    }
+
+    resetPlayer();
+    updateHUD();
+    showOverlay(null);
+    hud.classList.remove("hidden");
+  }
+
+  function resetPlayer() {
+    state.player.x = W / 2 + (Math.random() * 120 - 60);
+    state.player.y = 655;
+    state.player.vx = 0;
+    state.player.vy = 0;
+    state.player.angle = -Math.PI / 2;
+    state.player.invuln = 1.0;
+    state.player.swimming = false;
+  }
+
+  function updateHUD() {
+    hudRescued.textContent = `${state.rescued} / ${state.targetRescued}`;
+    hudLives.textContent = `${state.lives}`;
+    hudScore.textContent = `${state.score}`;
+    if (state.timeLeft !== null) {
+      hudTimer.textContent = `${Math.max(0, Math.ceil(state.timeLeft))}s`;
+    }
+  }
+
+  function pauseGame() {
+    if (state.mode !== "playing") return;
+    state.mode = "paused";
+    showOverlay("pause");
+  }
+
+  function resumeGame() {
+    if (state.mode !== "paused") return;
+    state.mode = "playing";
+    showOverlay(null);
+  }
+
