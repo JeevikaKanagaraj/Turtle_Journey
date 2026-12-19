@@ -700,3 +700,67 @@
 
   function drawTurtle(x, y, angle, walkCycle, scale = 1, alpha = 1) {
     ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(angle + Math.PI / 2);
+    ctx.scale(scale, scale);
+    ctx.globalAlpha = alpha;
+
+    const flip = Math.sin(walkCycle) * 0.35;
+
+    // Flippers
+    ctx.fillStyle = "#2a9d8f";
+    [
+      [-14, -8, -0.5 + flip],
+      [14, -8, 0.5 - flip],
+      [-12, 10, -0.4 - flip],
+      [12, 10, 0.4 + flip],
+    ].forEach(([fx, fy, rot]) => {
+      ctx.save();
+      ctx.translate(fx, fy);
+      ctx.rotate(rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 7, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Head
+    ctx.fillStyle = "#34b3a0";
+    ctx.beginPath();
+    ctx.arc(0, -16, 7, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Eyes
+    ctx.fillStyle = "#0b2545";
+    ctx.beginPath();
+    ctx.arc(-3, -18, 1.5, 0, Math.PI * 2);
+    ctx.arc(3, -18, 1.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Shell
+    ctx.fillStyle = "#1f6f54";
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 13, 15, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = "#e9c46a";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.ellipse(0, 2, 8, 10, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  function drawObstacles() {
+    // Seaweed
+    state.seaweed.forEach((s) => {
+      ctx.fillStyle = "rgba(42, 157, 143, 0.45)";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(42, 157, 143, 0.8)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+
