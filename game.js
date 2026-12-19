@@ -125,3 +125,67 @@
           const notes = this.intenseMode ? intenseNotes : calmNotes;
           const freq = notes[this.stepIndex % notes.length];
           this.playPadNote(freq, this.intenseMode ? 0.45 : 0.85);
+          if (Math.random() < 0.08) this.playBirdChirp();
+          this.stepIndex++;
+        }
+        const interval = this.intenseMode ? 420 : 750;
+        this.musicTimer = setTimeout(tick, interval);
+      };
+      tick();
+    }
+
+    playPadNote(freq, dur) {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = this.intenseMode ? "triangle" : "sine";
+      osc.frequency.value = freq;
+
+      const now = this.ctx.currentTime;
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.18, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+      osc.connect(gain);
+      gain.connect(this.musicGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+    }
+
+    playBirdChirp() {
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1600, now);
+      osc.frequency.exponentialRampToValueAtTime(2400, now + 0.08);
+      osc.frequency.exponentialRampToValueAtTime(1800, now + 0.16);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.06, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+      osc.connect(gain);
+      gain.connect(this.musicGain);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    }
+
+    playStep() {
+      if (!this.ctx || settings.muted) return;
+      const now = this.ctx.currentTime;
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(140 + Math.random() * 30, now);
+      osc.frequency.exponentialRampToValueAtTime(70, now + 0.04);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(this.sfxGain);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+
+    playRescue() {
+      if (!this.ctx || settings.muted) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
