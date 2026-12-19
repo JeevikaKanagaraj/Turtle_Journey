@@ -139,3 +139,26 @@
       <div class="hud-left">
         <div class="hud-pill"><span class="hud-label">Level:</span> <span id="hud-level">1 - First Steps</span></div>
         <div class="hud-pill"><span class="hud-label">Rescued:</span> <span id="hud-rescued">0 / 5</span></div>
+        <div class="hud-pill"><span class="hud-label">Lives:</span> <span id="hud-lives">3</span></div>
+      </div>
+      <div class="hud-center">
+        <div class="hud-pill"><span class="hud-label">Score:</span> <span id="hud-score">0</span></div>
+        <div class="hud-pill" id="hud-timer-pill"><span class="hud-label">Time:</span> <span id="hud-timer">--</span></div>
+      </div>
+      <div class="hud-right">
+        <button id="btn-hud-mute" class="btn btn-icon" title="Toggle Mute">🔊</button>
+        <button id="btn-hud-pause" class="btn btn-icon" title="Pause (Esc)">⏸</button>
+      </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pause-overlay" class="overlay">
+      <div class="panel">
+        <h2>Game Paused</h2>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn btn-primary">Resume</button>
+          <button id="btn-restart" class="btn btn-secondary">Restart Level</button>
+          <button id="btn-pause-settings" class="btn btn-secondary">Settings</button>
+          <button id="btn-pause-menu" class="btn btn-ghost">Main Menu</button>
+        </div>
+      </div>
