@@ -45,3 +45,26 @@
       <div class="panel wide-panel">
         <h2>Select Your Shore</h2>
         <div class="levels-grid">
+          <div class="level-card" id="card-level-1">
+            <div class="level-header">
+              <span class="level-num">Level 1</span>
+              <span class="level-badge unlocked">Unlocked</span>
+            </div>
+            <h3>First Steps</h3>
+            <p>A calm sunrise beach. Learn to guide baby turtles from their sandy nests safely into the ocean. No time pressure.</p>
+            <button id="btn-start-lvl1" class="btn btn-primary">Play Level 1</button>
+          </div>
+
+          <div class="level-card locked" id="card-level-2">
+            <div class="level-header">
+              <span class="level-num">Level 2</span>
+              <span class="level-badge locked" id="lvl2-badge">Locked</span>
+            </div>
+            <h3>Dangerous Shores</h3>
+            <p>Faster tides, patrolling crabs, swooping gulls, and drifting hazards. Complete Level 1 to unlock this shore.</p>
+            <button id="btn-start-lvl2" class="btn btn-primary" disabled>Locked</button>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-levels-back" class="btn btn-ghost">Back to Menu</button>
+        </div>
