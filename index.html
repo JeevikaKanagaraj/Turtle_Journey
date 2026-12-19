@@ -115,3 +115,27 @@
             <input type="range" id="slider-sfx" min="0" max="100" value="75" />
             <span id="val-sfx">75%</span>
           </div>
+          <div class="setting-row">
+            <label for="chk-mute">Mute All Audio</label>
+            <input type="checkbox" id="chk-mute" />
+          </div>
+          <div class="setting-row">
+            <label>Display</label>
+            <button id="btn-fullscreen" class="btn btn-secondary btn-sm">Toggle Fullscreen</button>
+          </div>
+          <div class="setting-row">
+            <label>Progress</label>
+            <button id="btn-reset-progress" class="btn btn-danger btn-sm">Reset Unlock Progress</button>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <button id="btn-settings-back" class="btn btn-primary">Save &amp; Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gameplay HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill"><span class="hud-label">Level:</span> <span id="hud-level">1 - First Steps</span></div>
+        <div class="hud-pill"><span class="hud-label">Rescued:</span> <span id="hud-rescued">0 / 5</span></div>
