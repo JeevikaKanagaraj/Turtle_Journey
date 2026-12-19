@@ -253,3 +253,67 @@
       overlays[name].classList.add("active");
     }
   }
+
+  // --- Intro Dialogue ---
+  const INTRO_TEXT =
+    "Hello, little guardian! Welcome to Turtle Journey. Every year, tiny turtles begin an incredible journey from their sandy nests to the vast ocean. But the journey isn't easy. Guide them safely across the beach, avoid dangerous obstacles and help them reach their new home. Your adventure begins now. Let's go!";
+  const introTextEl = document.getElementById("intro-dialogue-text");
+  const btnIntroContinue = document.getElementById("btn-intro-continue");
+  let introCharIdx = 0;
+  let introTimer = null;
+
+  function startIntro() {
+    state.mode = "intro";
+    hud.classList.add("hidden");
+    showOverlay("intro");
+    introCharIdx = 0;
+    introTextEl.textContent = "";
+    btnIntroContinue.classList.add("hidden");
+    clearInterval(introTimer);
+    introTimer = setInterval(() => {
+      introCharIdx++;
+      introTextEl.textContent = INTRO_TEXT.slice(0, introCharIdx);
+      if (introCharIdx >= INTRO_TEXT.length) {
+        clearInterval(introTimer);
+        btnIntroContinue.classList.remove("hidden");
+      }
+    }, 28);
+  }
+
+  function finishIntro() {
+    clearInterval(introTimer);
+    state.mode = "menu";
+    showOverlay("menu");
+  }
+
+  document.getElementById("btn-skip-intro").addEventListener("click", finishIntro);
+  btnIntroContinue.addEventListener("click", finishIntro);
+
+  // --- Game State ---
+  const state = {
+    mode: "intro", // intro, menu, playing, paused, result
+    previousOverlay: "menu",
+    currentLevel: 1,
+    score: 0,
+    rescued: 0,
+    targetRescued: 5,
+    lives: 3,
+    timeLeft: null,
+    elapsed: 0,
+    time: 0,
+    stepSoundCooldown: 0,
+    clouds: Array.from({ length: 5 }, (_, i) => ({
+      x: i * 280 + Math.random() * 80,
+      y: 30 + Math.random() * 45,
+      w: 90 + Math.random() * 60,
+      speed: 12 + Math.random() * 10,
+    })),
+    particles: [],
+    introTurtles: [
+      { x: 360, y: 650, offset: 0 },
+      { x: 640, y: 660, offset: 1.5 },
+      { x: 920, y: 645, offset: 3.1 },
+    ],
+    player: {
+      x: W / 2,
+      y: 650,
