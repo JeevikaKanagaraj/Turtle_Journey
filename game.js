@@ -764,3 +764,67 @@
       ctx.stroke();
     });
 
+    state.obstacles.forEach((o) => {
+      ctx.save();
+      ctx.translate(o.x, o.y);
+      if (o.type === "crab") {
+        // Crab body
+        ctx.fillStyle = "#e76f51";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 18, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Claws
+        ctx.fillStyle = "#d64531";
+        ctx.beginPath();
+        ctx.arc(-18, -8, 6, 0, Math.PI * 2);
+        ctx.arc(18, -8, 6, 0, Math.PI * 2);
+        ctx.fill();
+        // Eyes
+        ctx.fillStyle = "#0b2545";
+        ctx.beginPath();
+        ctx.arc(-6, -5, 2, 0, Math.PI * 2);
+        ctx.arc(6, -5, 2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (o.type === "driftwood") {
+        ctx.fillStyle = "#7f5539";
+        ctx.beginPath();
+        ctx.roundRect(-o.w / 2, -o.h / 2, o.w, o.h, 10);
+        ctx.fill();
+        ctx.strokeStyle = "#582f0e";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else if (o.type === "shell") {
+        ctx.fillStyle = "#e9c46a";
+        ctx.beginPath();
+        ctx.arc(0, 0, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#b08968";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      } else if (o.type === "trash") {
+        ctx.fillStyle = "#6c757d";
+        ctx.beginPath();
+        ctx.roundRect(-18, -14, 36, 28, 6);
+        ctx.fill();
+        ctx.fillStyle = "#adb5bd";
+        ctx.fillRect(-10, -8, 20, 6);
+      }
+      ctx.restore();
+    });
+
+    // Gulls
+    state.gulls.forEach((g) => {
+      // Shadow on sand
+      ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
+      ctx.beginPath();
+      ctx.ellipse(g.x, g.y + 28, 22, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gull body
+      ctx.save();
+      ctx.translate(g.x, g.y);
+      const wingY = Math.sin(g.wing) * 10;
+      ctx.strokeStyle = "#f8f9fa";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
