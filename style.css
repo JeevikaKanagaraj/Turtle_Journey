@@ -386,3 +386,59 @@ body {
 .hud-left, .hud-center, .hud-right {
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+.hud-pill {
+  background: rgba(11, 37, 69, 0.82);
+  border: 1px solid rgba(46, 196, 182, 0.35);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sand-light);
+}
+
+.hud-label {
+  color: var(--turquoise);
+  margin-right: 4px;
+}
+
+/* Result Stats */
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+
+.stat-box {
+  background: rgba(19, 49, 92, 0.75);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.stat-box span {
+  display: block;
+  font-size: 0.78rem;
+  color: #94a3b8;
+  margin-bottom: 4px;
+}
+
+.stat-box strong {
+  font-size: 1.2rem;
+  color: var(--gold);
+}
+
+@media (max-width: 720px) {
+  .levels-grid, .instructions-grid {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: 20px;
+  }
+  .hud-pill {
+    padding: 4px 9px;
+    font-size: 0.78rem;
+  }
+}
