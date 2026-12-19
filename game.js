@@ -572,3 +572,67 @@
       if (state.rescued >= state.targetRescued) {
         if (state.timeLeft !== null) state.score += Math.ceil(state.timeLeft) * 5;
         endLevel(true);
+        return;
+      }
+      resetPlayer();
+    }
+
+    // Update Obstacles
+    state.obstacles.forEach((o) => {
+      if (o.vx !== 0) {
+        o.x += o.vx * dt;
+        if (o.x < o.minX) {
+          o.x = o.minX;
+          o.vx = Math.abs(o.vx);
+        } else if (o.x > o.maxX) {
+          o.x = o.maxX;
+          o.vx = -Math.abs(o.vx);
+        }
+      }
+    });
+
+    // Update Gulls
+    state.gulls.forEach((g) => {
+      g.x += g.vx * dt;
+      g.wing += dt * 8;
+      if (g.vx > 0 && g.x > W + 100) g.x = -100;
+      if (g.vx < 0 && g.x < -100) g.x = W + 100;
+    });
+
+    // Collisions (forgiving hitbox)
+    if (p.invuln <= 0) {
+      let hit = false;
+      for (const o of state.obstacles) {
+        const cx = Math.max(o.x - o.w / 2, Math.min(p.x, o.x + o.w / 2));
+        const cy = Math.max(o.y - o.h / 2, Math.min(p.y, o.y + o.h / 2));
+        if (Math.hypot(p.x - cx, p.y - cy) < p.radius - 3) {
+          hit = true;
+          break;
+        }
+      }
+      if (!hit) {
+        for (const g of state.gulls) {
+          if (Math.hypot(p.x - g.x, p.y - g.y) < p.radius + g.radius - 6) {
+            hit = true;
+            break;
+          }
+        }
+      }
+
+      if (hit) {
+        state.lives--;
+        audio.playHit();
+        spawnParticles(p.x, p.y, "#e76f51", 14, 110);
+        updateHUD();
+        if (state.lives <= 0) {
+          endLevel(false);
+          return;
+        }
+        resetPlayer();
+      }
+    }
+
+    if (state.timeLeft !== null) updateHUD();
+  }
+
+  // --- Drawing ---
