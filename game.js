@@ -317,3 +317,67 @@
     player: {
       x: W / 2,
       y: 650,
+      radius: 18,
+      speed: 240,
+      vx: 0,
+      vy: 0,
+      angle: -Math.PI / 2,
+      walkCycle: 0,
+      invuln: 0,
+      swimming: false,
+    },
+    seaweed: [],
+    obstacles: [],
+    gulls: [],
+  };
+
+  // --- Input ---
+  const keys = {};
+  window.addEventListener("keydown", (e) => {
+    keys[e.code] = true;
+    if (e.code === "Escape") {
+      if (state.mode === "playing") {
+        pauseGame();
+      } else if (state.mode === "paused") {
+        resumeGame();
+      }
+    } else if (e.code === "KeyR") {
+      if (state.mode === "playing" || state.mode === "paused") {
+        startLevel(state.currentLevel);
+      }
+    }
+  });
+  window.addEventListener("keyup", (e) => {
+    keys[e.code] = false;
+  });
+
+  // --- Level Setup ---
+  function startLevel(lvl) {
+    audio.init();
+    state.currentLevel = lvl;
+    state.mode = "playing";
+    state.score = 0;
+    state.rescued = 0;
+    state.lives = 3;
+    state.elapsed = 0;
+    state.particles = [];
+    audio.intenseMode = lvl === 2;
+
+    if (lvl === 1) {
+      state.targetRescued = 5;
+      state.timeLeft = null;
+      hudLevel.textContent = "1 - First Steps";
+      hudTimerPill.classList.add("hidden");
+
+      state.seaweed = [
+        { x: 320, y: 420, r: 42 },
+        { x: 940, y: 290, r: 42 },
+      ];
+
+      state.obstacles = [
+        { type: "crab", x: 250, y: 480, w: 46, h: 32, vx: 110, minX: 140, maxX: 580 },
+        { type: "crab", x: 880, y: 310, w: 46, h: 32, vx: -125, minX: 540, maxX: 1120 },
+        { type: "driftwood", x: 420, y: 220, w: 130, h: 30, vx: 0 },
+        { type: "driftwood", x: 760, y: 530, w: 130, h: 30, vx: 0 },
+        { type: "shell", x: 640, y: 385, w: 34, h: 34, vx: 90, minX: 200, maxX: 1080 },
+      ];
