@@ -445,3 +445,67 @@
     showOverlay(null);
   }
 
+  function endLevel(won) {
+    state.mode = "result";
+    hud.classList.add("hidden");
+    const title = document.getElementById("result-title");
+    const sub = document.getElementById("result-subtitle");
+    const btnNext = document.getElementById("btn-next-level");
+
+    document.getElementById("res-rescued").textContent = `${state.rescued} / ${state.targetRescued}`;
+    document.getElementById("res-score").textContent = `${state.score}`;
+    document.getElementById("res-time").textContent = `${Math.round(state.elapsed)}s`;
+
+    if (won) {
+      title.textContent = state.currentLevel === 1 ? "First Steps Complete!" : "Dangerous Shores Cleared!";
+      sub.textContent =
+        state.currentLevel === 1
+          ? "Level 2: Dangerous Shores is now unlocked!"
+          : "You protected the baby turtles against all odds!";
+      if (state.currentLevel === 1) {
+        lvl2Unlocked = true;
+        saveProgress(true);
+        refreshLevelCards();
+        btnNext.classList.remove("hidden");
+      } else {
+        btnNext.classList.add("hidden");
+      }
+    } else {
+      title.textContent = "Journey Interrupted";
+      sub.textContent =
+        state.timeLeft !== null && state.timeLeft <= 0
+          ? "The tide ran out before all turtles reached the ocean."
+          : "Too many hazards on the shore. Try again, guardian!";
+      btnNext.classList.add("hidden");
+    }
+    showOverlay("result");
+  }
+
+  // --- Particles ---
+  function spawnParticles(x, y, color, count, speed = 60) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (0.3 + Math.random() * 0.7) * speed;
+      state.particles.push({
+        x,
+        y,
+        vx: Math.cos(a) * s,
+        vy: Math.sin(a) * s,
+        life: 0.4 + Math.random() * 0.4,
+        maxLife: 0.8,
+        color,
+        r: 2 + Math.random() * 3,
+      });
+    }
+  }
+
+  // --- Update Loop ---
+  function update(dt) {
+    state.time += dt;
+
+    // Clouds
+    state.clouds.forEach((c) => {
+      c.x += c.speed * dt;
+      if (c.x - c.w > W) c.x = -c.w;
+    });
+
