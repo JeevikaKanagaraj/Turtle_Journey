@@ -275,3 +275,59 @@ body {
 .level-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.level-num {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.level-badge {
+  font-size: 0.75rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.level-badge.unlocked {
+  background: rgba(42, 157, 143, 0.25);
+  color: var(--turquoise);
+  border: 1px solid var(--turquoise);
+}
+
+.level-badge.locked {
+  background: rgba(231, 111, 81, 0.2);
+  color: var(--sunset);
+  border: 1px solid var(--sunset);
+}
+
+.level-card h3 {
+  font-size: 1.25rem;
+  color: var(--sand-light);
+}
+
+.level-card p {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+/* Instructions */
+.instructions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.inst-item h4 {
+  color: var(--turquoise);
+  margin-bottom: 8px;
+  font-size: 1.05rem;
+}
+
