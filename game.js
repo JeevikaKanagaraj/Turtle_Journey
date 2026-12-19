@@ -636,3 +636,67 @@
   }
 
   // --- Drawing ---
+  function drawBackground() {
+    // Sky / Ocean gradient
+    const oceanGrad = ctx.createLinearGradient(0, 0, 0, 140);
+    oceanGrad.addColorStop(0, "#0b2545");
+    oceanGrad.addColorStop(0.5, "#0e6b8a");
+    oceanGrad.addColorStop(1, "#2ec4b6");
+    ctx.fillStyle = oceanGrad;
+    ctx.fillRect(0, 0, W, 140);
+
+    // Sunrise glow in intro
+    if (state.mode === "intro" || state.mode === "menu") {
+      const sunY = 95 - Math.sin(state.time * 0.4) * 4;
+      const sunGrad = ctx.createRadialGradient(W / 2, sunY, 10, W / 2, sunY, 140);
+      sunGrad.addColorStop(0, "#ffd166");
+      sunGrad.addColorStop(0.4, "rgba(231, 111, 81, 0.55)");
+      sunGrad.addColorStop(1, "rgba(231, 111, 81, 0)");
+      ctx.fillStyle = sunGrad;
+      ctx.fillRect(0, 0, W, 180);
+    }
+
+    // Animated Clouds
+    ctx.fillStyle = "rgba(255, 248, 235, 0.35)";
+    state.clouds.forEach((c) => {
+      ctx.beginPath();
+      ctx.ellipse(c.x, c.y, c.w * 0.5, 16, 0, 0, Math.PI * 2);
+      ctx.ellipse(c.x - c.w * 0.22, c.y + 4, c.w * 0.3, 12, 0, 0, Math.PI * 2);
+      ctx.ellipse(c.x + c.w * 0.22, c.y + 4, c.w * 0.3, 12, 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // Sand Beach
+    const sandGrad = ctx.createLinearGradient(0, 115, 0, H);
+    sandGrad.addColorStop(0, "#e8cfa0");
+    sandGrad.addColorStop(0.5, "#f4e3c1");
+    sandGrad.addColorStop(1, "#dfc08b");
+    ctx.fillStyle = sandGrad;
+    ctx.fillRect(0, 115, W, H - 115);
+
+    // Animated Shoreline Foam
+    ctx.fillStyle = "rgba(255, 255, 255, 0.65)";
+    ctx.beginPath();
+    ctx.moveTo(0, 115);
+    for (let x = 0; x <= W; x += 40) {
+      const waveY = 115 + Math.sin(x * 0.015 + state.time * 2.5) * 7;
+      ctx.lineTo(x, waveY);
+    }
+    ctx.lineTo(W, 128);
+    ctx.lineTo(0, 128);
+    ctx.closePath();
+    ctx.fill();
+
+    // Nesting Area at bottom
+    ctx.fillStyle = "rgba(196, 154, 92, 0.35)";
+    ctx.beginPath();
+    ctx.ellipse(W / 2, 665, 220, 42, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "rgba(139, 98, 52, 0.3)";
+    ctx.beginPath();
+    ctx.ellipse(W / 2, 665, 130, 24, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function drawTurtle(x, y, angle, walkCycle, scale = 1, alpha = 1) {
+    ctx.save();
